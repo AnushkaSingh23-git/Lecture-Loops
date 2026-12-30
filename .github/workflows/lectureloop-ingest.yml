@@ -1,0 +1,74 @@
+name: LectureLoop material agent
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lectures/**'
+  workflow_dispatch:
+    inputs:
+      course_id:
+        description: Course identifier (leave blank for batch auto-slug)
+        required: false
+        type: string
+      source_path:
+        description: Repository path to a lecture file (.txt, .md, .pdf, .mp3, .wav, .m4a, .mp4)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lectureloop-ingest
+  cancel-in-progress: false
+
+jobs:
+  generate-materials:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Generate study material
+        id: ingest
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            src="${{ inputs.source_path }}"
+            cid="${{ inputs.course_id }}"
+            if [ -z "$cid" ]; then
+              python -m lectureloop.cli ingest-batch --sources "$src" --materials-dir materials --store data/students.json | tee ingest.log
+            else
+              python -m lectureloop.cli ingest --course "$cid" --source "$src" --output "materials/${cid}.json" --store data/students.json | tee ingest.log
+            fi
+          else
+            mapfile -t sources < <(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" -- lectures/ | grep -iE '\.(txt|md|pdf|mp3|wav|m4a|ogg|flac|aac|mp4|webm|mov)$' || true)
+            if [ "${#sources[@]}" -eq 0 ]; then
+              echo "No supported lecture files changed in lectures/."
+              exit 0
+            fi
+            python -m lectureloop.cli ingest-batch --sources "${sources[@]}" --materials-dir materials --store data/students.json | tee ingest.log
+          fi
+          {
+            echo "### LectureLoop Material Agent"
+            echo '```'
+            cat ingest.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify suite integrity
+        run: python -m pytest -q
+      - name: Save generated study material
+        run: |
+          git config user.name "lectureloop-bot"
+          git config user.email "lectureloop-bot@users.noreply.github.com"
+          git add materials/ data/students.json
+          git diff --cached --quiet || git commit -m "docs: generate LectureLoop study materials"
+          git push

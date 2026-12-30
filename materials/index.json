@@ -1,0 +1,67 @@
+{
+  "courses": [
+    {
+      "id": "dbms-architecture-unit-1",
+      "title": "Database Management System Architecture and Fundamentals",
+      "category": "DBMS",
+      "file": "dbms-architecture-unit-1.json",
+      "topic_count": 5,
+      "flashcard_count": 10,
+      "quiz_count": 3
+    },
+    {
+      "id": "dbms-unit-1",
+      "title": "Database Normalization Fundamentals",
+      "category": "DBMS",
+      "file": "dbms-unit-1.json",
+      "topic_count": 5,
+      "flashcard_count": 10,
+      "quiz_count": 11
+    },
+    {
+      "id": "java-introduction-5-pages",
+      "title": "Introduction to Java Programming",
+      "category": "Java",
+      "file": "java-introduction-5-pages.json",
+      "topic_count": 8,
+      "flashcard_count": 17,
+      "quiz_count": 14
+    },
+    {
+      "id": "java_intro",
+      "title": "Introduction to Java Programming",
+      "category": "Java",
+      "file": "java_intro.json",
+      "topic_count": 6,
+      "flashcard_count": 20,
+      "quiz_count": 15
+    },
+    {
+      "id": "java-continuation-part-2",
+      "title": "Java Programming - Part 2: Continuation",
+      "category": "Java",
+      "file": "java-continuation-part-2.json",
+      "topic_count": 6,
+      "flashcard_count": 16,
+      "quiz_count": 11
+    },
+    {
+      "id": "java-continuation-part-3",
+      "title": "Java Programming: Continuation (Part 3)",
+      "category": "Java",
+      "file": "java-continuation-part-3.json",
+      "topic_count": 5,
+      "flashcard_count": 12,
+      "quiz_count": 10
+    },
+    {
+      "id": "python-introduction-10-pages",
+      "title": "Comprehensive Introduction to Python Programming",
+      "category": "Python",
+      "file": "python-introduction-10-pages.json",
+      "topic_count": 5,
+      "flashcard_count": 10,
+      "quiz_count": 4
+    }
+  ]
+}

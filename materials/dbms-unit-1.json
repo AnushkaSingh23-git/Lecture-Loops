@@ -1,0 +1,185 @@
+{
+  "title": "Database Normalization Fundamentals",
+  "summary": "This content introduces database normalization, a process to organize data for reduced duplication and improved integrity. It defines functional dependency and outlines the requirements for First, Second, and Third Normal Forms, each addressing specific types of dependencies.",
+  "topics": [
+    {
+      "id": "normalization-overview",
+      "title": "Database Normalization Overview",
+      "difficulty": "low",
+      "notes": "Database normalization is a systematic design technique used in relational databases to organize tables and columns so that data redundancy is minimized and data integrity is preserved. Without normalization, storing repeated information across rows leads to wasted storage and update, insertion, and deletion anomalies.\n\nThe process works by decomposing large, multi-purpose tables into smaller, well-structured relations linked by primary and foreign keys. Each normal form (1NF, 2NF, 3NF, BCNF) enforces a stricter rule about how attributes depend on keys.",
+      "key_takeaways": [
+        "Eliminates duplicate data across rows and tables.",
+        "Prevents insertion, update, and deletion anomalies.",
+        "Breaks big tables into focused relations joined by foreign keys.",
+        "Improves long-term consistency and maintainability."
+      ],
+      "example": "Unnormalized: Orders(OrderID, CustomerName, CustomerPhone, Item1, Item2)\nNormalized:   Customers(CustomerID, Name, Phone) + Orders(OrderID, CustomerID) + OrderItems(OrderID, ItemID)",
+      "visual_steps": ["Unnormalized Table", "Decompose Entities", "Link via Foreign Keys", "Anomaly-Free Schema"]
+    },
+    {
+      "id": "functional-dependency",
+      "title": "Functional Dependency",
+      "difficulty": "medium",
+      "notes": "A functional dependency (written X -> Y) is a constraint between two sets of attributes in a relation. It states that if two tuples (rows) share the same value for attribute X (the determinant), they must also have the same value for attribute Y (the dependent).\n\nFunctional dependencies are the mathematical foundation of normalization. By identifying which attributes uniquely determine others—especially candidate keys—you can spot partial and transitive dependencies that cause data anomalies.",
+      "key_takeaways": [
+        "Written as X -> Y (X functionally determines Y).",
+        "X is the determinant; Y is the dependent attribute.",
+        "Trivial FD: Y is a subset of X (always true).",
+        "Used to prove whether a table satisfies 2NF, 3NF, or BCNF."
+      ],
+      "example": "Student(RollNo, Name, DeptID, DeptName)\n• RollNo -> Name, DeptID  (knowing RollNo uniquely identifies Name and DeptID)\n• DeptID -> DeptName       (knowing DeptID uniquely identifies DeptName)",
+      "visual_steps": ["Determinant (X)", "Maps Uniquely", "Dependent (Y)", "Drives 2NF / 3NF"]
+    },
+    {
+      "id": "first-normal-form",
+      "title": "First Normal Form (1NF)",
+      "difficulty": "low",
+      "notes": "A relation is in First Normal Form (1NF) if every attribute (column) contains only atomic, indivisible values and there are no repeating groups or arrays stored inside a single cell. Each row must also be uniquely identifiable, typically via a primary key.\n\nIf a column stores comma-separated lists like 'Java, SQL' or multiple numbered columns like Phone1, Phone2, querying and indexing become brittle. Converting to 1NF splits multi-valued attributes into separate rows or a child table.",
+      "key_takeaways": [
+        "Every cell holds a single atomic value (no lists or nested sets).",
+        "No repeating column groups (e.g. Course1, Course2, Course3).",
+        "Each row is uniquely identified by a primary key.",
+        "Foundation required before applying 2NF or 3NF."
+      ],
+      "example": "Violates 1NF: Student(ID=1, Name='Ani', Skills='Java, SQL')\nIn 1NF:       StudentSkills(ID=1, Name='Ani', Skill='Java') & (1, 'Ani', 'SQL')",
+      "visual_steps": ["Multi-Valued Cells", "Split Into Rows", "Atomic Columns", "1NF Achieved"]
+    },
+    {
+      "id": "second-normal-form",
+      "title": "Second Normal Form (2NF)",
+      "difficulty": "medium",
+      "notes": "A relation is in Second Normal Form (2NF) if it is already in 1NF and every non-prime attribute (an attribute not part of any candidate key) is fully functionally dependent on the entire primary key—meaning there are no partial dependencies.\n\nPartial dependencies only happen when a table has a composite primary key (two or more columns) and a non-key column depends on just one part of that key. Moving those partially dependent columns into their own table eliminates redundancy.",
+      "key_takeaways": [
+        "Must already satisfy First Normal Form (1NF).",
+        "Applies specifically to tables with composite primary keys.",
+        "Removes partial dependencies (non-key -> part of composite key).",
+        "Any 1NF table with a single-column primary key is automatically in 2NF."
+      ],
+      "example": "Composite Key: Enrollment(StudentID, CourseID, StudentName, Grade)\nPartial Dep:   StudentID -> StudentName (depends only on StudentID!)\n2NF Fix:       Students(StudentID, StudentName) + Enrollment(StudentID, CourseID, Grade)",
+      "visual_steps": ["1NF + Composite Key", "Spot Partial Dep", "Extract Sub-Table", "2NF Achieved"]
+    },
+    {
+      "id": "third-normal-form",
+      "title": "Third Normal Form (3NF)",
+      "difficulty": "high",
+      "notes": "A relation is in Third Normal Form (3NF) if it is in 2NF and contains no transitive dependencies for non-prime attributes. A transitive dependency occurs when a primary key A determines a non-key attribute B, and B in turn determines another non-key attribute C (A -> B -> C).\n\nTransitive dependencies cause update anomalies: if B's details change, you must update every row where B appears, and you cannot store a new B without an A. Extracting B -> C into its own lookup table resolves this cleanly.",
+      "key_takeaways": [
+        "Must already satisfy Second Normal Form (2NF).",
+        "Eliminates transitive dependencies (Key -> Non-Key -> Non-Key).",
+        "Every non-key attribute must depend on 'the key, the whole key, and nothing but the key'.",
+        "Preserves both dependencies and lossless joins."
+      ],
+      "example": "Transitive Dep: Employee(EmpID, DeptID, DeptLocation)\n                EmpID -> DeptID -> DeptLocation\n3NF Fix:        Employee(EmpID, DeptID) + Department(DeptID, DeptLocation)",
+      "visual_steps": ["2NF Table", "Spot A -> B -> C", "Split Lookup Table", "3NF Achieved"]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is the primary purpose of database normalization?",
+      "back": "To organize data to reduce duplication and improve data integrity.",
+      "topic_id": "normalization-overview"
+    },
+    {
+      "front": "Define a functional dependency.",
+      "back": "It occurs when one attribute determines another attribute.",
+      "topic_id": "functional-dependency"
+    },
+    {
+      "front": "What are the two key requirements for First Normal Form (1NF)?",
+      "back": "Atomic values and no repeating groups.",
+      "topic_id": "first-normal-form"
+    },
+    {
+      "front": "Which normal form requires atomic values?",
+      "back": "First Normal Form (1NF).",
+      "topic_id": "first-normal-form"
+    },
+    {
+      "front": "What structural issue does First Normal Form (1NF) aim to eliminate?",
+      "back": "Repeating groups.",
+      "topic_id": "first-normal-form"
+    },
+    {
+      "front": "What type of dependency does Second Normal Form (2NF) remove?",
+      "back": "Partial dependencies.",
+      "topic_id": "second-normal-form"
+    },
+    {
+      "front": "What type of dependency does Third Normal Form (3NF) remove?",
+      "back": "Transitive dependencies.",
+      "topic_id": "third-normal-form"
+    },
+    {
+      "front": "If a database is in 2NF, what has been addressed?",
+      "back": "Partial dependencies have been removed.",
+      "topic_id": "second-normal-form"
+    },
+    {
+      "front": "If a database is in 3NF, what has been addressed?",
+      "back": "Transitive dependencies have been removed.",
+      "topic_id": "third-normal-form"
+    },
+    {
+      "front": "What does database normalization aim to improve regarding data quality?",
+      "back": "Data integrity.",
+      "topic_id": "normalization-overview"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What two main problems does database normalization aim to solve?",
+      "answer": "To reduce duplication and improve data integrity.",
+      "topic_id": "normalization-overview"
+    },
+    {
+      "question": "Explain what a functional dependency signifies.",
+      "answer": "A functional dependency occurs when one attribute determines another attribute.",
+      "topic_id": "functional-dependency"
+    },
+    {
+      "question": "What are the two conditions for a table to be in First Normal Form?",
+      "answer": "It must have atomic values and no repeating groups.",
+      "topic_id": "first-normal-form"
+    },
+    {
+      "question": "Which normal form is concerned with eliminating repeating groups?",
+      "answer": "First Normal Form.",
+      "topic_id": "first-normal-form"
+    },
+    {
+      "question": "What type of dependencies does Second Normal Form (2NF) explicitly remove?",
+      "answer": "Partial dependencies.",
+      "topic_id": "second-normal-form"
+    },
+    {
+      "question": "What specific type of dependency is removed by Third Normal Form (3NF)?",
+      "answer": "Transitive dependencies.",
+      "topic_id": "third-normal-form"
+    },
+    {
+      "question": "If an attribute 'A' determines attribute 'B', what term describes this relationship?",
+      "answer": "Functional dependency.",
+      "topic_id": "functional-dependency"
+    },
+    {
+      "question": "What is the result of organizing data through normalization?",
+      "answer": "Reduced duplication and improved data integrity.",
+      "topic_id": "normalization-overview"
+    },
+    {
+      "question": "To achieve First Normal Form, what must be true about the values in each column?",
+      "answer": "Values must be atomic.",
+      "topic_id": "first-normal-form"
+    },
+    {
+      "question": "Which normal form comes after 1NF and addresses partial dependencies?",
+      "answer": "Second Normal Form (2NF).",
+      "topic_id": "second-normal-form"
+    },
+    {
+      "question": "Which normal form removes transitive dependencies, building upon 2NF?",
+      "answer": "Third Normal Form (3NF).",
+      "topic_id": "third-normal-form"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LECTURELOOP // ADAPTIVE STUDY ENGINE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="mono-tag">[LECTURELOOP // OS]</span>
+      </div>
+      <div class="topbar-center">
+        <span class="wordmark">LECTURE<span class="wordmark-o">O</span>P</span>
+      </div>
+      <div class="topbar-right">
+        <a class="cta-pill" href="#workspace">
+          <span>STUDY ENGINE</span>
+          <span class="cta-arrow">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true">LECTURELOOP</div>
+      <div class="hero-meta-row">
+        <p class="mono-meta">AUTONOMOUS STUDY AGENT THAT TURNS<br>LECTURES &amp; SLIDES INTO ACTIVE MASTERY.</p>
+        <div class="mono-clock" id="live-clock">00:00 — 28 NOV 2026</div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-headline-wrap">
+          <h1 class="hero-title">
+            FROM RAW<br>
+            LECTURES TO SHARP<br>
+            <span class="accent-lime">MASTERY.</span>
+          </h1>
+          <div class="hero-actions">
+            <span class="mono-copy">© 2026 — AUTONOMOUS LOOP</span>
+            <a class="cta-pill" href="#workspace">
+              <span>LAUNCH WORKSPACE</span>
+              <span class="cta-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-head">
+            <span class="mono-tag">ACTIVE COURSE // TELEMETRY</span>
+            <span class="mono-tag accent-lime" id="hero-course-count">00 COURSES</span>
+          </div>
+          <div class="hero-stat-big" id="hero-mastery-pct">0%</div>
+          <p class="hero-card-sub" id="status">INITIALIZING STUDY MATRIX…</p>
+          <div class="hero-mini-bars" id="hero-mini-bars"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pillars-section">
+      <div class="pillars-header">
+        <div>
+          <span class="mono-tag">[00 // HOW THE MASTERY LOOP WORKS]</span>
+          <h2 class="section-title">LESS NOISE.<br>MORE <span class="accent-lime">RETENTION.</span></h2>
+        </div>
+        <p class="mono-meta">SIMPLE 4-STEP ADAPTIVE CYCLE — BUILT FOR EVERY STUDENT</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-num">STEP 01</span>
+          <h3>PICK YOUR SUBJECT</h3>
+          <p>Browse courses grouped cleanly by subject (Java, DBMS, etc.) and open any lecture module.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">STEP 02</span>
+          <h3>STUDY RICH NOTES</h3>
+          <p>Read full multi-paragraph explanations, visual concept diagrams, key points, and real examples.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">STEP 03</span>
+          <h3>TEST YOURSELF</h3>
+          <p>Flip flashcards or take the interactive quiz. LectureLoop measures your accuracy per topic.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">STEP 04</span>
+          <h3>AUTO-REPEAT WEAK TOPICS</h3>
+          <p>Scored &lt;60%? Telegram reminds you tomorrow. 60–84% in 3 days. 85%+ in 7–30 days.</p>
+        </div>
+      </div>
+    </section>
+
+    <main id="workspace" class="workspace">
+      <section class="subject-browser" aria-label="Subject categories">
+        <div class="browser-header">
+          <span class="mono-tag">// 01. CHOOSE SUBJECT CATEGORY</span>
+          <div class="search-inline">
+            <input id="search-input" type="search" placeholder="Search topics, diagrams, cards, or quiz…">
+          </div>
+        </div>
+        <div class="category-pills" id="category-pills"></div>
+        <div class="module-grid" id="module-grid"></div>
+      </section>
+
+      <nav class="tabs" aria-label="Study material">
+        <button class="tab is-active" data-view="notes" type="button">[01] RICH NOTES &amp; DIAGRAMS</button>
+        <button class="tab" data-view="cards" type="button">[02] FLASHCARDS</button>
+        <button class="tab" data-view="quiz" type="button">[03] PRACTICE QUIZ</button>
+        <button class="tab" data-view="mastery" type="button">[04] MASTERY RADAR</button>
+      </nav>
+
+      <section id="content" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer-band">
+      <h2 class="footer-title">START FROM <span class="accent-lime">ZERO.</span><br>MASTER THE GRID.</h2>
+      <p class="mono-meta">LECTURELOOP // AUTONOMOUS AI STUDY COMPANION</p>
+    </footer>
+
+    <template id="empty-template">
+      <section class="empty-state">
+        <h2>NO STUDY MATERIAL YET</h2>
+        <p>Upload a lecture PDF, transcript, or recording to your Telegram bot or push to <code>lectures/</code> to trigger the autonomous ingestion agent.</p>
+      </section>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>
